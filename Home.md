@@ -27,7 +27,7 @@ Based on shotgun metagenomic samples, PanPhlAn enables:
 
 1. Create bowtie2 indexes for a bacterial species using references genomes and pangenome file (ChocoPhlAn export)  
    `./panphlan_new_pangenome_generation.py -c speciesname --i_fna genome-files/ -o database/`  
-   [→ read more...](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-mapping)
+   [→ read more...]()
   
    
 
@@ -35,7 +35,7 @@ Based on shotgun metagenomic samples, PanPhlAn enables:
    Example: screen for *E. coli* pangenome genes in sample01 and sample02 (ecoli16 database)  
    `./panphlan_map.py -c ecoli16 -i Samples/sample01.fastq -o map_results/sample01_ecoli16.csv`  
    `./panphlan_map.py -c ecoli16 -i Samples/sample02.fastq -o map_results/sample02_ecoli16.csv`  
-   [→ read more...](https://bitbucket.org/CibioCM/panphlan/wiki/1_3_panphlan_map)
+   [→ read more...](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-mapping)
 
 3. Merge and process the mapping results for getting the final gene-family presence/absence profile matrix  
    `./panphlan_profile.py -c ecoli16 -i map_results/ --o_dna result_gene_presence_absence.csv`  
