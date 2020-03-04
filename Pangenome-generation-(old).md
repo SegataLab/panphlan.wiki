@@ -1,10 +1,10 @@
-Pangenome databases are available for more than 400 species [→ download page](https://bitbucket.org/CibioCM/panphlan/wiki/Pangenome%20databases)
+Pangenome databases are available for more than [400 species](https://sites.google.com/site/panphlanfaq/database), see [download page](https://www.dropbox.com/sh/rfwb4i9m8s40iba/AACJGJqmCh8xSqF7iZWUTdwYa). 
 
-# How to generate a user-specific pangenome database? #
+## Generating a user-specific pangenome database 
 
 Example of generating a PanPhlAn pangenome database of *Eubacterium rectale* based on five reference genomes available at NCBI.
 
-## 1) Download all 5 genome (.fna) and corresponding gene annotation (.gff) files from [NCBI](https://sites.google.com/site/panphlanfaq/database/download-genomes) ##
+### 1) Download all 5 genome (.fna) and corresponding gene annotation (.gff) files from NCBI
 
 ```
 wget -P fna/ ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/020/605/GCF_000020605.1_ASM2060v1/GCF_000020605.1_ASM2060v1_genomic.fna.gz
@@ -29,24 +29,9 @@ ls gff
 GCF_000020605.gff.gz  GCF_001404855.gff.gz  GCF_001405295.gff.gz  GCF_001406375.gff.gz  GCF_001406835.gff.gz
 ```
 
-## 2) Download the PanPhlAn software ##
+### 2) Run PanPhlAn to generate the pangenome database (Usearch7 clustering) 
 
-a) [Download](https://bitbucket.org/cibiocm/panphlan/get/default.zip) by using wget
-```
-wget https://bitbucket.org/cibiocm/panphlan/get/default.zip
-unzip default.zip
-mkdir panphlan
-mv CibioCM-panphlan-*/panphlan_* panphlan/
-
-```
-b) or by using the hg command
-```
-hg clone https://bitbucket.org/CibioCM/panphlan
-```
-
-## 3) Run PanPhlAn to generate the pangenome database (Usearch7 clustering) ##
-
-Consider also [→ Using Roary for gene-family clustering](https://bitbucket.org/CibioCM/panphlan/wiki/roary2panphlan) as a recommended alternative to Usearch7 clustering.
+Consider also [Roary](https://github.com/SegataLab/panphlan/blob/master/tools/roary2panphlan.py) as a recommended alternative to Usearch7 clustering.
 
 ```
 ./panphlan/panphlan_pangenome_generation.py -c erectale18 --i_fna fna/ --i_gff gff/ -o database/ --verbose
@@ -112,19 +97,17 @@ cd database/
   -v, --version         Prints the current PanPhlAn version and exits
 ```
 
-`panphlan_pangenome_generation.py` requires [→ Usearch 7](http://drive5.com/usearch/) or  [→ Roary](https://bitbucket.org/CibioCM/panphlan/wiki/roary2panphlan)
+`panphlan_pangenome_generation.py` requires [Usearch 7](http://drive5.com/usearch/) or [Roary](https://github.com/SegataLab/panphlan/blob/master/tools/roary2panphlan.py)
 
-
-
-# FAQ #
-## What about plasmids and contigs? ##
+###  FAQ 
+**What about plasmids and contigs?**
 Each strain is represented by a single genome .fna fasta file and an additional .ffn or .gff file of gene sequences. All contigs and plasmids of a strain have to be in the same .fna multi-fasta file. In the same way, all gene information of a strain have to be in a single .ffn or .gff file.   
 
-## See also: ##
-[→ **How to find and download reference genomes from NCBI?**](https://sites.google.com/site/panphlanfaq/database/download-genomes)  
-[→ **How to import Roary pangenome into PanPhlAn?**](https://bitbucket.org/CibioCM/panphlan/wiki/roary2panphlan)  
+**See also:**  
+[**How to find and download reference genomes from NCBI?**](https://sites.google.com/site/panphlanfaq/database/download-genomes)  
+[**How to import Roary pangenome into PanPhlAn?**](https://bitbucket.org/CibioCM/panphlan/wiki/roary2panphlan)  
 
 
-# Next step #
+### Next step
 Screen your metagenomic samples for species related genes by mapping against the species database.  
-[→ panphlan_map](https://bitbucket.org/CibioCM/panphlan/wiki/panphlan_map)
+[PanPhlAn mapping](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-mapping)
