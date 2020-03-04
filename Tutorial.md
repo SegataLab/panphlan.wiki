@@ -1,21 +1,21 @@
-**Screening for *Eubacterium rectale* strains in gut metagenomes**   
- This tutorial provide a step-by-step analysis using the PanPhlAn software to map a samples against the *E.rectale* species pangenome.
+# Screening for *Eubacterium rectale* strains in gut metagenomes
+ This tutorial provide a step-by-step analysis using the PanPhlAn software to map a samples against the _E.rectale_ species pangenome.
 
-- [1. Download and install PanPhlAn](#markdown-header-1-download-and-install-panphlan)
-- [2. Download the metagenomics samples](#markdown-header-2-download-the-metagenomics-samples)
-- [3. Download the reference genomes](#markdown-header-3-download-the-reference-genomes)
-- [4. Build bowtie2 indexes](#markdown-header-4-build-bowtie2-indexes)
-- [5. Map samples against pangenome](#markdown-header-5-map-samples-against-pangenome)
-- [6. Profiling strains](#markdown-header-6-profiling-strains)
-- [Visualizing the matrix](#markdown-header-visualizing-the-matrix)
+- [1. Download and install PanPhlAn](#1-download-and-install-panphlan)
+- [2. Download the metagenomics samples](#2-download-the-metagenomics-samples)
+- [3. Download the reference genomes](#3-download-the-reference-genomes)
+- [4. Build bowtie2 indexes](#4-build-bowtie2-indexes)
+- [5. Map samples against pangenome](#5-map-samples-against-pangenome)
+- [6. Profiling strains](#6-profiling-strains)
+- [Visualizing the matrix](#visualizing-the-matrix)
 
 
 ## 1. Download and install PanPhlAn
 
 ```
-hg clone https://bitbucket.org/CibioCM/panphlan
+git clone https://github.com/SegataLab/panphlan.git
 ```
-see also: [→ Download and Installation](https://bitbucket.org/CibioCM/panphlan/wiki/1_3_Home#download-the-panphlan-software) for further details/
+see also [Download and Installation](https://github.com/SegataLab/panphlan/wiki#download-the-panphlan-software) for further details  
 
 ## 2. Download the metagenomics samples
 
@@ -150,6 +150,7 @@ UniRef90_A0A0D0SCG4	0	0	1	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
 ```
 
 In order to assess whether or not a gene family is present in a sample, PanPlhAn draws a coverage curve of gene families for each sample. Such curve can be obtained using the `--o_covplot erectale_covplot` creating the `erectale_covplot.png` figure :
+
 
 ![erectale_plot_max100.png](https://bitbucket.org/repo/R8dp9d/images/1704998254-erectale_plot_max100.png)
 
