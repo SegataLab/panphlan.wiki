@@ -2,13 +2,21 @@
 
 PanPhlAn is a strain-level metagenomic profiling tool for identifying the gene composition and *in-vivo* transcriptional activity of individual strains in metagenomic samples. PanPhlAn’s ability for strain-tracking and functional analysis of unknown pathogens makes it an efficient tool for culture-free infectious outbreak epidemiology and microbial population studies.
 
-For a detailed tutorial with a small example dataset, see [Tutorial](https://github.com/SegataLab/panphlan/wiki/Tutorial) 
-
 * [Download the PanPhlAn software](#download-the-panphlan-software)
 * [The PanPhlAn steps](#the-panphlan-steps)
 * [Applications and examples](#applications-and-examples)
-* [Contact and user support](#contact-and-user-support)
 * [Version history](#version-history)
+
+For a detailed tutorial with a small example dataset, see [Tutorial](https://github.com/SegataLab/panphlan/wiki/Tutorial) 
+
+For help, use the [bioBakery help forum](https://forum.biobakery.org/).
+
+The PanPhlAn software team: [Léonard Dubois](https://www.linkedin.com/in/leonard-dubois/), [Matthias Scholz](http://www.matthias-scholz.de/) (algorithm design), [Moreno Zolfo](https://www.researchgate.net/profile/Moreno_Zolfo) ([Roary import](https://github.com/SegataLab/panphlan/blob/master/tools/roary2panphlan.py)), [Thomas Tolio](https://www.linkedin.com/in/thomastolio) (programmer),  and [Nicola Segata](http://segatalab.cibio.unitn.it/) (principal investigator).  
+
+
+> [Matthias Scholz](http://www.matthias-scholz.de/publications.html)\*, Doyle V. Ward\*, Edoardo  Pasolli\*, Thomas Tolio, Moreno Zolfo, Francesco Asnicar, Duy Tin Truong, Adrian Tett, Ardythe L. Morrow, and Nicola Segata (\* Equal contribution)
+**[Strain-level microbial epidemiology and population genomics from shotgun metagenomics](https://www.nature.com/articles/nmeth.3802)**
+*Nature Methods*, 13, 435–438, 2016.
 
 ***
 
@@ -75,22 +83,6 @@ PanPhlAn profiling of the German outbreak metagenomes using a reference database
 ![PanPhlAn E. rectale A. muciniphila](http://www.matthias-scholz.de/panphlan-E-rectale-A-muciniphila.png "PanPhlAn E. rectale A. muciniphila")
 
 Large-scale population genomics study of *E. rectale* and *A. muciniphila*. Based on 1830 metagenomic samples from 8 cohorts, PanPhlAn reveals the subspecies structure even when only few species reference genomes are available. **(a)** Based on only one reference genome, *E. rectale* strains can be resolved into three geographically distinct clades. Clade A is related to samples of the two Chinese cohorts (bright and dark green dots). **(b)** Based on two available reference genomes, PanPhlAn shows a clear cluster structure of *A. muciniphila* strains, suggesting that the species can be distinguished into six functionally distinct clades A-F.
-
-
-
-
-## Contact and user support 
-
-For help, use the [bioBakery help forum](https://forum.biobakery.org/).
-
-The PanPhlAn software team: [Léonard Dubois](https://www.linkedin.com/in/leonard-dubois/), [Matthias Scholz](http://www.matthias-scholz.de/) (algorithm design), [Moreno Zolfo](https://www.researchgate.net/profile/Moreno_Zolfo) ([Roary import](https://github.com/SegataLab/panphlan/blob/master/tools/roary2panphlan.py)), [Thomas Tolio](https://www.linkedin.com/in/thomastolio) (programmer),  and [Nicola Segata](http://segatalab.cibio.unitn.it/) (principal investigator).  
-
-Article for software citation
-
-> [Matthias Scholz](http://www.matthias-scholz.de/publications.html)\*, Doyle V. Ward\*, Edoardo  Pasolli\*, Thomas Tolio, Moreno Zolfo, Francesco Asnicar, Duy Tin Truong, Adrian Tett, Ardythe L. Morrow, and Nicola Segata (\* Equal contribution)
-**[Strain-level microbial epidemiology and population genomics from shotgun metagenomics](https://www.nature.com/articles/nmeth.3802)**
-*Nature Methods*, 13, 435–438, 2016.
-
 
 ## Version history
 
