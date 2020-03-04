@@ -113,5 +113,4 @@ Each strain is represented by a single genome .fna fasta file and an additional 
 
 
 ## Next step
-Screen your metagenomic samples for species related genes by mapping against the species database.  
-[PanPhlAn mapping](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-mapping)
+Screen your metagenomic samples for species related genes by mapping against the species database : [PanPhlAn mapping](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-mapping)
