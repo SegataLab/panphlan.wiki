@@ -6,8 +6,8 @@ For a detailed tutorial with a small example dataset, see [Tutorial](https://git
 
 * [Download the PanPhlAn software](#download-the-panphlan-software)
 * [The PanPhlAn steps](#the-panphlan-steps)
-* [Applications and examples](#applications)
-* [Contact, user support and reference](#contact-user-support)
+* [Applications and examples](#applications-and-examples)
+* [Contact and user support](#contact-and-user-support)
 * [Version history](#version-history)
 
 ***
@@ -79,7 +79,7 @@ Large-scale population genomics study of *E. rectale* and *A. muciniphila*. Base
 
 
 
-## Contact & User support 
+## Contact and user support 
 
 For help, use the [bioBakery help forum](https://forum.biobakery.org/).
 
