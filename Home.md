@@ -17,8 +17,8 @@ For a detailled tutorial with a small example dataset, see [Tutorial](1_3_Tutori
 Based on shotgun metagenomic samples, PanPhlAn enables:
 
 * **strain identification and characterization:** of unknown strains in metagenomic samples. The gene set of strains present in samples is detected by screening for all potential genes from the species pangenome.
-* **outbreak monitoring:** pathogen detection and characterization, see [→ *E. coli* example](https://bitbucket.org/CibioCM/panphlan/wiki/Home#markdown-header-example-of-e-coli-strain-profiling) below.
-* **population genomics:** exploring the diversity of a species based on detected strains in hundreds of samples, see [→ Example of *E. rectale* and *A. muciniphila*](https://bitbucket.org/CibioCM/panphlan/wiki/Home#markdown-header-example-of-population-genomics-studies) below.
+* **outbreak monitoring:** pathogen detection and characterization, see [→ *E. coli* example](#examples) below.
+* **population genomics:** exploring the diversity of a species based on detected strains in hundreds of samples, see [→ Example of *E. rectale* and *A. muciniphila*](#examples) below.
 * **strain tracking:** detecting identical gene content profiles of strains in different samples
 * **functional analysis:** based on detected strain-specific genes, the gene sequences can be used for functional investigations using KEGG
 * ** *in-vivo* transcriptional activity:** with focus on genes that are specific to the individual strain in a sample (species and strain specific transcriptomics).
