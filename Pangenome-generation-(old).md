@@ -1,5 +1,43 @@
 Pangenome databases are available for more than [400 species](https://sites.google.com/site/panphlanfaq/database), see [download page](https://www.dropbox.com/sh/rfwb4i9m8s40iba/AACJGJqmCh8xSqF7iZWUTdwYa). 
 
+## Options 
+
+* `-c` to specify the clade or species database-name;
+* `-i_fna` input folder for genome sequences
+* `-i_gff` input folder for gene annotation files (gene location)
+* `--tmp` folder for saving temporary result file
+* `-o` output folder for the pangenome database
+* `--uc` provides additional files of the usearch7 clustering
+* `--verbose` to display progress information
+ 
+
+## Help -h 
+```
+./panphlan/panphlan_pangenome_generation.py -h
+  --i_ffn INPUT_FFN_FOLDER
+                        Folder containing the .ffn gene sequence files
+  --i_fna INPUT_FNA_FOLDER
+                        Folder containing the .fna genome sequence files
+  --i_gff INPUT_GFF_FOLDER
+                        Folder containing the .gff gene annotation files
+  -c CLADE_NAME, --clade CLADE_NAME
+                        Name of the species pangenome database, for example:
+                        -c ecoli17
+  -o OUTPUT_FOLDER, --output OUTPUT_FOLDER
+                        Result folder for all database files
+  --th IDENTITY_PERCENATGE
+                        Threshold of gene sequence similarity (in percentage),
+                        default: 95.0 %.
+  --tmp TEMP_FOLDER     Folder for temporary files, default: TMP_panphlan_db
+  --uc                  Keep all usearch7 output files
+  --verbose             Show progress information
+  -v, --version         Prints the current PanPhlAn version and exits
+```
+
+`panphlan_pangenome_generation.py` requires [Usearch 7](http://drive5.com/usearch/) or [Roary](https://github.com/SegataLab/panphlan/blob/master/tools/roary2panphlan.py)
+
+***
+
 ## Generating a user-specific pangenome database 
 
 Example of generating a PanPhlAn pangenome database of *Eubacterium rectale* based on five reference genomes available at NCBI.
@@ -55,18 +93,7 @@ ls database/
 mv database/panphlan_erectale18* $BOWTIE2_INDEXES
 ```
 
-# Options #
-
-* `-c` to specify the clade or species database-name;
-* `-i_fna` input folder for genome sequences
-* `-i_gff` input folder for gene annotation files (gene location)
-* `--tmp` folder for saving temporary result file
-* `-o` output folder for the pangenome database
-* `--uc` provides additional files of the usearch7 clustering
-* `--verbose` to display progress information
- 
-
-## 4) Check profiles of reference genomes ##
+### 3) Check profiles of reference genomes 
 ```
 cd database/
 ../panphlan/panphlan_profile.py -c erectale18 --add_strains --o_dna genefamily_presence_absence.tsv
@@ -74,32 +101,9 @@ cd database/
 `genefamily_presence_absence.tsv` contains the gene-family profiles of the reference genomes. It can be useful to detect outlier reference genomes, not related to the species.
 
 
-## Help -h ##
-```
-./panphlan/panphlan_pangenome_generation.py -h
-  --i_ffn INPUT_FFN_FOLDER
-                        Folder containing the .ffn gene sequence files
-  --i_fna INPUT_FNA_FOLDER
-                        Folder containing the .fna genome sequence files
-  --i_gff INPUT_GFF_FOLDER
-                        Folder containing the .gff gene annotation files
-  -c CLADE_NAME, --clade CLADE_NAME
-                        Name of the species pangenome database, for example:
-                        -c ecoli17
-  -o OUTPUT_FOLDER, --output OUTPUT_FOLDER
-                        Result folder for all database files
-  --th IDENTITY_PERCENATGE
-                        Threshold of gene sequence similarity (in percentage),
-                        default: 95.0 %.
-  --tmp TEMP_FOLDER     Folder for temporary files, default: TMP_panphlan_db
-  --uc                  Keep all usearch7 output files
-  --verbose             Show progress information
-  -v, --version         Prints the current PanPhlAn version and exits
-```
+***
 
-`panphlan_pangenome_generation.py` requires [Usearch 7](http://drive5.com/usearch/) or [Roary](https://github.com/SegataLab/panphlan/blob/master/tools/roary2panphlan.py)
-
-###  FAQ 
+##  FAQ 
 **What about plasmids and contigs?**
 Each strain is represented by a single genome .fna fasta file and an additional .ffn or .gff file of gene sequences. All contigs and plasmids of a strain have to be in the same .fna multi-fasta file. In the same way, all gene information of a strain have to be in a single .ffn or .gff file.   
 
@@ -108,6 +112,6 @@ Each strain is represented by a single genome .fna fasta file and an additional 
 [**How to import Roary pangenome into PanPhlAn?**](https://bitbucket.org/CibioCM/panphlan/wiki/roary2panphlan)  
 
 
-### Next step
+## Next step
 Screen your metagenomic samples for species related genes by mapping against the species database.  
 [PanPhlAn mapping](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-mapping)
