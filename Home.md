@@ -1,8 +1,8 @@
-**Pangenome-based Phylogenomic Analysis**
+## Pangenome-based Phylogenomic Analysis
 
 PanPhlAn is a strain-level metagenomic profiling tool for identifying the gene composition and *in-vivo* transcriptional activity of individual strains in metagenomic samples. PanPhlAn’s ability for strain-tracking and functional analysis of unknown pathogens makes it an efficient tool for culture-free infectious outbreak epidemiology and microbial population studies.
 
-For a detailled tutorial with a small example dataset, see [Tutorial](1_3_Tutorial.md) 
+For a detailed tutorial with a small example dataset, see [Tutorial](https://github.com/SegataLab/panphlan/wiki/Tutorial) 
 
 * [Applications](#applications)
 * [The PanPhlAn steps](#the-panphlan-steps)
@@ -12,43 +12,41 @@ For a detailled tutorial with a small example dataset, see [Tutorial](1_3_Tutori
 * [Reference](#reference)
 * [Version history](#version-history)
 
+***
+
 ## Applications
 
 Based on shotgun metagenomic samples, PanPhlAn enables:
 
-* **strain identification and characterization:** of unknown strains in metagenomic samples. The gene set of strains present in samples is detected by screening for all potential genes from the species pangenome.
-* **outbreak monitoring:** pathogen detection and characterization, see [→ *E. coli* example](#examples) below.
-* **population genomics:** exploring the diversity of a species based on detected strains in hundreds of samples, see [→ Example of *E. rectale* and *A. muciniphila*](#examples) below.
+* **strain identification and characterization** of unknown strains in metagenomic samples. The gene set of strains present in samples is detected by screening for all potential genes from the species pangenome.
+* **outbreak monitoring:** pathogen detection and characterization, see [_E. coli_ example](#examples) below.
+* **population genomics:** exploring the diversity of a species based on detected strains in hundreds of samples, see [_E. rectale_ and _A. muciniphila_ exemples](#examples) below.
 * **strain tracking:** detecting identical gene content profiles of strains in different samples
-* **functional analysis:** based on detected strain-specific genes, the gene sequences can be used for functional investigations using KEGG
-* ** *in-vivo* transcriptional activity:** with focus on genes that are specific to the individual strain in a sample (species and strain specific transcriptomics).
+* **functional analysis:** based on detected strain-specific genes, the gene sequences can be used for functional investigations using KEGG or other similar databases.
+* **_in-vivo_ transcriptional activity:** with focus on genes that are specific to the individual strain in a sample (species and strain specific transcriptomics).
 
 ## The PanPhlAn steps 
 
-1. Create bowtie2 indexes for a bacterial species using references genomes and pangenome file (ChocoPhlAn export)  
+1. [Pangenome generation](https://github.com/SegataLab/panphlan/wiki/Pangenome-generation)  
+   Create bowtie2 indexes for a bacterial species using references genomes and pangenome file (ChocoPhlAn export)  
    `./panphlan_new_pangenome_generation.py -c speciesname --i_fna genome-files/ -o database/`  
-   [→ read more...]()
   
-   
-
-2. Map each metagenomic sample against the species database.
+2. [PanPhlAn mapping](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-mapping)  
+   Map each metagenomic sample against the species database.
    Example: screen for *E. coli* pangenome genes in sample01 and sample02 (ecoli16 database)  
    `./panphlan_map.py -c ecoli16 -i Samples/sample01.fastq -o map_results/sample01_ecoli16.csv`  
    `./panphlan_map.py -c ecoli16 -i Samples/sample02.fastq -o map_results/sample02_ecoli16.csv`  
-   [→ read more...](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-mapping)
-
-3. Merge and process the mapping results for getting the final gene-family presence/absence profile matrix  
+ 
+3. [PanPhlAn profiling](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-profiling)  
+   Merge and process the mapping results for getting the final gene-family presence/absence profile matrix  
    `./panphlan_profile.py -c ecoli16 -i map_results/ --o_dna result_gene_presence_absence.csv`  
-   [→ read more...](https://bitbucket.org/CibioCM/panphlan/wiki/1_3_panphlan_profile)
 
 ## Contact & User support 
 
-[→ User forum](https://groups.google.com/forum/#!forum/panphlan-users) - discussion group  
+For help, use the [bioBakery help forum](https://forum.biobakery.org/).
 
-The PanPhlAn software team: [Matthias Scholz](http://www.matthias-scholz.de/) (algorithm design), [Moreno Zolfo](https://www.researchgate.net/profile/Moreno_Zolfo) ([Roary import](https://bitbucket.org/CibioCM/panphlan/wiki/roary2panphlan)), [Thomas Tolio](https://www.linkedin.com/in/thomastolio) (programmer), Léonard Dubois (PanPhlAn v1.3) and [Nicola Segata](http://segatalab.cibio.unitn.it/) (principal investigator).  
-For help, write to [panphlan-users@googlegroups.com](mailto:panphlan-users@googlegroups.com).
+The PanPhlAn software team: [Léonard Dubois](https://www.linkedin.com/in/leonard-dubois/), [Matthias Scholz](http://www.matthias-scholz.de/) (algorithm design), [Moreno Zolfo](https://www.researchgate.net/profile/Moreno_Zolfo) ([Roary import](https://bitbucket.org/CibioCM/panphlan/wiki/roary2panphlan)), [Thomas Tolio](https://www.linkedin.com/in/thomastolio) (programmer),  and [Nicola Segata](http://segatalab.cibio.unitn.it/) (principal investigator).  
 
----
 
 ## Download the PanPhlAn software 
 
