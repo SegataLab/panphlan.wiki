@@ -8,7 +8,8 @@ For a detailled tutorial with a small example dataset, see [Tutorial](1_3_Tutori
 * [The PanPhlAn steps](#the-panphlan-steps)
 * [Contact & User support](#contact-user-support)
 * [Download the PanPhlAn software](#download-the-panphlan-software)
-* [Examples](#examples)[Reference](#reference)
+* [Examples](#examples)
+* [Reference](#reference)
 * [Version history](#version-history)
 
 ## Applications
