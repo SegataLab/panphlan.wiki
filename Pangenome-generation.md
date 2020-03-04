@@ -1,4 +1,4 @@
-*insert short description of the function*
+Generates the Bowtie2 indexes needed for mapping.
 
 **Example:**  
 `./panphlan/panphlan_new_pangenome_generation.py -c erectale --i_fna reference_genomes/ -o database/ --verbose`
@@ -31,6 +31,5 @@ If no `--output` argument is provided, the default value `database` will lead to
   --verbose             Show progress information
 ```
 
----
 
-For old pangenome generation detail (like with PanPhlAn <= 1.2 ), see [older version](old_panphlan_info.md)
+For old pangenome generation detail (like with PanPhlAn <= 1.2 ), see [older version](https://github.com/SegataLab/panphlan/wiki/Pangenome-generation-(old))
