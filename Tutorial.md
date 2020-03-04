@@ -1,5 +1,3 @@
-[[img/pcoa_rbromii.jpeg|ALT TEXT]]
-
 # Screening for *Eubacterium rectale* strains in gut metagenomes
  This tutorial provide a step-by-step analysis using the PanPhlAn software to map a samples against the _E.rectale_ species pangenome.
 
