@@ -5,14 +5,13 @@
 
 ---
 
-- [Input](#markdown-header-input)
-- [Output](#markdown-header-output)
-- [Help -h](#markdown-header-help-h)
-- [PanPhlAn profile options](#markdown-header-panphlan-profile-options)
-- [PanPhlAn profile thresholds](#markdown-header-panphlan-profile-thresholds)
-- [PanPhlAn RNA-seq](#markdown-header-panphlan-rna-seq)
+- [Input](#input)
+- [Output](#output)
+- [Help ](#help)
+- [PanPhlAn profile options](#panphlan-profile-options)
+- [PanPhlAn profile thresholds](#panphlan-profile-thresholds)
+- [PanPhlAn RNA-seq](#panphlan-rna-seq)
 
----
 
 ## Input
 
@@ -39,7 +38,7 @@ g00003      1       1        1        1
 The presence/absence matrix can be used in mathematical/statistical software (R, Python, Matlab) to visualize similarities between strains by heatmaps or PCoA plots; for investigating which gene-families are present in same strains, but not in others; and for finding potential relations of diseases associated to the presence of specific genes. 
 
 
-## Help -h
+## Help
 ```
 ./panphlan_profile.py -h
     -h, --help            show this help message and exit
