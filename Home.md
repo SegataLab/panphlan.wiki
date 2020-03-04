@@ -45,7 +45,7 @@ Based on shotgun metagenomic samples, PanPhlAn enables:
 
 For help, use the [bioBakery help forum](https://forum.biobakery.org/).
 
-The PanPhlAn software team: [Léonard Dubois](https://www.linkedin.com/in/leonard-dubois/), [Matthias Scholz](http://www.matthias-scholz.de/) (algorithm design), [Moreno Zolfo](https://www.researchgate.net/profile/Moreno_Zolfo) ([Roary import](https://bitbucket.org/CibioCM/panphlan/wiki/roary2panphlan)), [Thomas Tolio](https://www.linkedin.com/in/thomastolio) (programmer),  and [Nicola Segata](http://segatalab.cibio.unitn.it/) (principal investigator).  
+The PanPhlAn software team: [Léonard Dubois](https://www.linkedin.com/in/leonard-dubois/), [Matthias Scholz](http://www.matthias-scholz.de/) (algorithm design), [Moreno Zolfo](https://www.researchgate.net/profile/Moreno_Zolfo) ([Roary import](https://github.com/SegataLab/panphlan/blob/master/tools/roary2panphlan.py)), [Thomas Tolio](https://www.linkedin.com/in/thomastolio) (programmer),  and [Nicola Segata](http://segatalab.cibio.unitn.it/) (principal investigator).  
 
 
 ## Download the PanPhlAn software 
@@ -92,7 +92,7 @@ Large-scale population genomics study of *E. rectale* and *A. muciniphila*. Base
 
 ### Version 1.3 (November 2019)
 * Designed to work with Python 3; Python 2.7 compatibility is not guaranteed.
-* Major changes in `panphlan_pangenome_generation.py`. It now works using [ChocoPhlan](https://bitbucket.org/CibioCM/chocophlan/src/default/) and only generates bowtie2 indexes
+* Major changes in `panphlan_pangenome_generation.py`. It now works using [ChocoPhlan](https://github.com/SegataLab/chocophlan) and only generates bowtie2 indexes
 *   `panphlan_old_pangenome_generation.py` works as in the previous version. For custom database generation using usearch
 * `panphlan_profile.py` add arguments to map genes ID to functionnal annotation data
 
