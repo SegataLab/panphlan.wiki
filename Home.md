@@ -4,49 +4,13 @@ PanPhlAn is a strain-level metagenomic profiling tool for identifying the gene c
 
 For a detailed tutorial with a small example dataset, see [Tutorial](https://github.com/SegataLab/panphlan/wiki/Tutorial) 
 
-* [Applications](#applications)
-* [The PanPhlAn steps](#the-panphlan-steps)
-* [Contact & User support](#contact-user-support)
 * [Download the PanPhlAn software](#download-the-panphlan-software)
-* [Examples](#examples)
-* [Reference](#reference)
+* [The PanPhlAn steps](#the-panphlan-steps)
+* [Applications and examples](#applications)
+* [Contact, user support and reference](#contact-user-support)
 * [Version history](#version-history)
 
 ***
-
-## Applications
-
-Based on shotgun metagenomic samples, PanPhlAn enables:
-
-* **strain identification and characterization** of unknown strains in metagenomic samples. The gene set of strains present in samples is detected by screening for all potential genes from the species pangenome.
-* **outbreak monitoring:** pathogen detection and characterization, see [_E. coli_ example](#examples) below.
-* **population genomics:** exploring the diversity of a species based on detected strains in hundreds of samples, see [_E. rectale_ and _A. muciniphila_ examples](#examples) below.
-* **strain tracking:** detecting identical gene content profiles of strains in different samples
-* **functional analysis:** based on detected strain-specific genes, the gene sequences can be used for functional investigations using KEGG or other similar databases.
-* **_in-vivo_ transcriptional activity:** with focus on genes that are specific to the individual strain in a sample (species and strain specific transcriptomics).
-
-## The PanPhlAn steps 
-
-1. [Pangenome generation](https://github.com/SegataLab/panphlan/wiki/Pangenome-generation)  
-   Create bowtie2 indexes for a bacterial species using references genomes and pangenome file (ChocoPhlAn export)  
-   `./panphlan_new_pangenome_generation.py -c speciesname --i_fna genome-files/ -o database/`  
-  
-2. [PanPhlAn mapping](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-mapping)  
-   Map each metagenomic sample against the species database.
-   Example: screen for *E. coli* pangenome genes in sample01 and sample02 (ecoli16 database)  
-   `./panphlan_map.py -c ecoli16 -i Samples/sample01.fastq -o map_results/sample01_ecoli16.csv`  
-   `./panphlan_map.py -c ecoli16 -i Samples/sample02.fastq -o map_results/sample02_ecoli16.csv`  
- 
-3. [PanPhlAn profiling](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-profiling)  
-   Merge and process the mapping results for getting the final gene-family presence/absence profile matrix  
-   `./panphlan_profile.py -c ecoli16 -i map_results/ --o_dna result_gene_presence_absence.csv`  
-
-## Contact & User support 
-
-For help, use the [bioBakery help forum](https://forum.biobakery.org/).
-
-The PanPhlAn software team: [Léonard Dubois](https://www.linkedin.com/in/leonard-dubois/), [Matthias Scholz](http://www.matthias-scholz.de/) (algorithm design), [Moreno Zolfo](https://www.researchgate.net/profile/Moreno_Zolfo) ([Roary import](https://github.com/SegataLab/panphlan/blob/master/tools/roary2panphlan.py)), [Thomas Tolio](https://www.linkedin.com/in/thomastolio) (programmer),  and [Nicola Segata](http://segatalab.cibio.unitn.it/) (principal investigator).  
-
 
 ## Download the PanPhlAn software 
 
@@ -68,21 +32,59 @@ export BT2_HOME=/your/path/to/bowtie2/bowtie2-2.1.0/
 export BOWTIE2_INDEXES=/your/path/to/PanPhlAn_DB/and/bowtie2_indexes/
 ```
 
-## Examples
 
-### Characterization of the German 2011 *E. coli* outbreak strain 
+
+## The PanPhlAn steps 
+
+1. [Pangenome generation](https://github.com/SegataLab/panphlan/wiki/Pangenome-generation)  
+   Create bowtie2 indexes for a bacterial species using references genomes and pangenome file (ChocoPhlAn export)  
+   `./panphlan_new_pangenome_generation.py -c speciesname --i_fna genome-files/ -o database/`  
+  
+2. [PanPhlAn mapping](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-mapping)  
+   Map each metagenomic sample against the species database.
+   Example: screen for *E. coli* pangenome genes in sample01 and sample02 (ecoli16 database)  
+   `./panphlan_map.py -c ecoli16 -i Samples/sample01.fastq -o map_results/sample01_ecoli16.csv`  
+   `./panphlan_map.py -c ecoli16 -i Samples/sample02.fastq -o map_results/sample02_ecoli16.csv`  
+ 
+3. [PanPhlAn profiling](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-profiling)  
+   Merge and process the mapping results for getting the final gene-family presence/absence profile matrix  
+   `./panphlan_profile.py -c ecoli16 -i map_results/ --o_dna result_gene_presence_absence.csv`  
+
+
+
+## Applications and examples
+
+Based on shotgun metagenomic samples, PanPhlAn enables:
+
+* **strain identification and characterization** of unknown strains in metagenomic samples. The gene set of strains present in samples is detected by screening for all potential genes from the species pangenome.
+* **outbreak monitoring:** pathogen detection and characterization, see [_E. coli_ example](#examples) below.
+* **population genomics:** exploring the diversity of a species based on detected strains in hundreds of samples, see [_E. rectale_ and _A. muciniphila_ examples](#examples) below.
+* **strain tracking:** detecting identical gene content profiles of strains in different samples
+* **functional analysis:** based on detected strain-specific genes, the gene sequences can be used for functional investigations using KEGG or other similar databases.
+* **_in-vivo_ transcriptional activity:** with focus on genes that are specific to the individual strain in a sample (species and strain specific transcriptomics).
+
+### Examples
+
+#### Characterization of the German 2011 *E. coli* outbreak strain 
 ![German 2011 E. coli outbreak](http://www.matthias-scholz.de/panphlan-German-E-coli-outbreak-2011.png "German 2011 E. coli outbreak")
 
 PanPhlAn profiling of the German outbreak metagenomes using a reference database in which the target outbreak genome is missing. **(a)** Hierarchical clustering. The heatmap displays presence/absence gene-family profiles of 110 reference strains (bright colored columns) and of 12 metagenomically detected strains (darker columns). Most outbreak samples cluster together due to almost identical profiles (right), with four samples (left) showing different profiles due to the presence of additional dominant *E. coli* strains overlying the target outbreak strain. **(b)** Functional analysis of outbreak-specific gene-families (Fisher exact test) confirmed that the outbreak strain is a combination of a EAEC pathogen (pAA plasmid) with acquired Shiga toxin and antibiotic resistance genes, complemented with a set of enriched virulence-related functions and pathway modules.
 
 
-### Exploring the populations of *Eubacterium rectale* and *Akkermansia muciniphila* 
+#### Exploring the populations of *Eubacterium rectale* and *Akkermansia muciniphila* 
 ![PanPhlAn E. rectale A. muciniphila](http://www.matthias-scholz.de/panphlan-E-rectale-A-muciniphila.png "PanPhlAn E. rectale A. muciniphila")
 
 Large-scale population genomics study of *E. rectale* and *A. muciniphila*. Based on 1830 metagenomic samples from 8 cohorts, PanPhlAn reveals the subspecies structure even when only few species reference genomes are available. **(a)** Based on only one reference genome, *E. rectale* strains can be resolved into three geographically distinct clades. Clade A is related to samples of the two Chinese cohorts (bright and dark green dots). **(b)** Based on two available reference genomes, PanPhlAn shows a clear cluster structure of *A. muciniphila* strains, suggesting that the species can be distinguished into six functionally distinct clades A-F.
 
 
-## Reference
+
+
+## Contact & User support 
+
+For help, use the [bioBakery help forum](https://forum.biobakery.org/).
+
+The PanPhlAn software team: [Léonard Dubois](https://www.linkedin.com/in/leonard-dubois/), [Matthias Scholz](http://www.matthias-scholz.de/) (algorithm design), [Moreno Zolfo](https://www.researchgate.net/profile/Moreno_Zolfo) ([Roary import](https://github.com/SegataLab/panphlan/blob/master/tools/roary2panphlan.py)), [Thomas Tolio](https://www.linkedin.com/in/thomastolio) (programmer),  and [Nicola Segata](http://segatalab.cibio.unitn.it/) (principal investigator).  
+
 > [Matthias Scholz](http://www.matthias-scholz.de/publications.html)\*, Doyle V. Ward\*, Edoardo  Pasolli\*, Thomas Tolio, Moreno Zolfo, Francesco Asnicar, Duy Tin Truong, Adrian Tett, Ardythe L. Morrow, and Nicola Segata (\* Equal contribution)
 **[Strain-level microbial epidemiology and population genomics from shotgun metagenomics](https://www.nature.com/articles/nmeth.3802)**
 *Nature Methods*, 13, 435–438, 2016.
