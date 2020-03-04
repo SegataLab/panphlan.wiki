@@ -1,3 +1,5 @@
+[[img/pcoa_rbromii.jpeg|ALT TEXT]]
+
 # Screening for *Eubacterium rectale* strains in gut metagenomes
  This tutorial provide a step-by-step analysis using the PanPhlAn software to map a samples against the _E.rectale_ species pangenome.
 
@@ -197,6 +199,6 @@ Such clusters can also be visualized through heatmap and hierarchical clustering
 ---
 *keep same example for R.bromii?*
 
-[[/img/pcoa_rbromii.jpeg|ALT TEXT]]
+[[img/pcoa_rbromii.jpeg|ALT TEXT]]
 
-[[/img/HM_rbromii.jpeg|ALT TEXT]]
+[[img/HM_rbromii.jpeg|ALT TEXT]]
