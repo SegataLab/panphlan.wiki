@@ -20,7 +20,7 @@ Based on shotgun metagenomic samples, PanPhlAn enables:
 
 * **strain identification and characterization** of unknown strains in metagenomic samples. The gene set of strains present in samples is detected by screening for all potential genes from the species pangenome.
 * **outbreak monitoring:** pathogen detection and characterization, see [_E. coli_ example](#examples) below.
-* **population genomics:** exploring the diversity of a species based on detected strains in hundreds of samples, see [_E. rectale_ and _A. muciniphila_ exemples](#examples) below.
+* **population genomics:** exploring the diversity of a species based on detected strains in hundreds of samples, see [_E. rectale_ and _A. muciniphila_ examples](#examples) below.
 * **strain tracking:** detecting identical gene content profiles of strains in different samples
 * **functional analysis:** based on detected strain-specific genes, the gene sequences can be used for functional investigations using KEGG or other similar databases.
 * **_in-vivo_ transcriptional activity:** with focus on genes that are specific to the individual strain in a sample (species and strain specific transcriptomics).
@@ -50,22 +50,13 @@ The PanPhlAn software team: [Léonard Dubois](https://www.linkedin.com/in/leonar
 
 ## Download the PanPhlAn software 
 
-a) [Download](https://bitbucket.org/cibiocm/panphlan/get/default.zip) by using wget
 ```
-wget https://bitbucket.org/cibiocm/panphlan/get/default.zip
-unzip default.zip
-mkdir panphlan
-mv CibioCM-panphlan-*/panphlan_* panphlan/
-```
-b) or by using the Mercurial hg command
-```
-hg clone https://bitbucket.org/CibioCM/panphlan
+git clone https://github.com/SegataLab/panphlan.git
 ```
 
-### Requirements 
 PanPhlAn runs under Ubuntu/Linux and requires the following software tools to be installed on your system:
 
-* [Python](https://www.python.org/) version 3.x (including the Biopython module, numpy, and matplotlib)
+* [Python](https://www.python.org/) version 3 (including the Biopython module, numpy, and matplotlib)
 * [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml)
 * [samtools](http://www.htslib.org/download/)
 
@@ -76,7 +67,6 @@ export PATH=/your/path/to/bowtie2/bowtie2-2.1.0/:$PATH
 export BT2_HOME=/your/path/to/bowtie2/bowtie2-2.1.0/
 export BOWTIE2_INDEXES=/your/path/to/PanPhlAn_DB/and/bowtie2_indexes/
 ```
----
 
 ## Examples
 
@@ -91,14 +81,12 @@ PanPhlAn profiling of the German outbreak metagenomes using a reference database
 
 Large-scale population genomics study of *E. rectale* and *A. muciniphila*. Based on 1830 metagenomic samples from 8 cohorts, PanPhlAn reveals the subspecies structure even when only few species reference genomes are available. **(a)** Based on only one reference genome, *E. rectale* strains can be resolved into three geographically distinct clades. Clade A is related to samples of the two Chinese cohorts (bright and dark green dots). **(b)** Based on two available reference genomes, PanPhlAn shows a clear cluster structure of *A. muciniphila* strains, suggesting that the species can be distinguished into six functionally distinct clades A-F.
 
----
 
 ## Reference
 > [Matthias Scholz](http://www.matthias-scholz.de/publications.html)\*, Doyle V. Ward\*, Edoardo  Pasolli\*, Thomas Tolio, Moreno Zolfo, Francesco Asnicar, Duy Tin Truong, Adrian Tett, Ardythe L. Morrow, and Nicola Segata (\* Equal contribution)
 **[Strain-level microbial epidemiology and population genomics from shotgun metagenomics](https://www.nature.com/articles/nmeth.3802)**
 *Nature Methods*, 13, 435–438, 2016.
 
-----
 
 ## Version history
 
@@ -125,7 +113,3 @@ Large-scale population genomics study of *E. rectale* and *A. muciniphila*. Base
 
 ### Version 1.0 (May 2015)
 * First release of PanPhlAn as used for the analysis in the PanPhlAn paper
-
----
-
-[PanPhlAn](http://segatalab.cibio.unitn.it/tools/panphlan/) is a project of the [Computational Metagenomics Lab at CIBIO](http://segatalab.cibio.unitn.it/), University of Trento, Italy.
