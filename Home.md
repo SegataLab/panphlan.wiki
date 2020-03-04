@@ -27,7 +27,8 @@ Based on shotgun metagenomic samples, PanPhlAn enables:
 
 1. Create bowtie2 indexes for a bacterial species using references genomes and pangenome file (ChocoPhlAn export)  
    `./panphlan_new_pangenome_generation.py -c speciesname --i_fna genome-files/ -o database/`  
-   [→ read more...](https://bitbucket.org/CibioCM/panphlan/wiki/panphlan_new_pangenome_generation)  
+   [→ read more...](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-mapping)
+  
    
 
 2. Map each metagenomic sample against the species database.
