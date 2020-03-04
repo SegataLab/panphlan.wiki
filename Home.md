@@ -7,9 +7,7 @@ PanPhlAn is a strain-level metagenomic profiling tool for identifying the gene c
 * [Applications and examples](#applications-and-examples)
 * [Version history](#version-history)
 
-For a detailed tutorial with a small example dataset, see [Tutorial](https://github.com/SegataLab/panphlan/wiki/Tutorial) 
-
-For help, use the [bioBakery help forum](https://forum.biobakery.org/).
+For a detailed tutorial with a small example dataset, see [Tutorial](https://github.com/SegataLab/panphlan/wiki/Tutorial). For help, use the [bioBakery help forum](https://forum.biobakery.org/).
 
 The PanPhlAn software team: [Léonard Dubois](https://www.linkedin.com/in/leonard-dubois/), [Matthias Scholz](http://www.matthias-scholz.de/) (algorithm design), [Moreno Zolfo](https://www.researchgate.net/profile/Moreno_Zolfo) ([Roary import](https://github.com/SegataLab/panphlan/blob/master/tools/roary2panphlan.py)), [Thomas Tolio](https://www.linkedin.com/in/thomastolio) (programmer),  and [Nicola Segata](http://segatalab.cibio.unitn.it/) (principal investigator).  
 
