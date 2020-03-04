@@ -151,8 +151,7 @@ UniRef90_A0A0D0SCG4	0	0	1	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0
 
 In order to assess whether or not a gene family is present in a sample, PanPlhAn draws a coverage curve of gene families for each sample. Such curve can be obtained using the `--o_covplot erectale_covplot` creating the `erectale_covplot.png` figure :
 
-
-![erectale_plot_max100.png](https://bitbucket.org/repo/R8dp9d/images/1704998254-erectale_plot_max100.png)
+[[/img/erectale_plot_max100.png|ALT TEXT]]
 
 Here, the peak on the leftmost part of the plot has been cut in order to highlight the plateau and the differences between sample. The option `--covplot_ymax 100` has been used.
 
@@ -189,15 +188,15 @@ Using the matrix `.csv` file, visualization can be made through PCoA plots or He
 
 For example, a PCoA of E.rectale strains highlights the existence of westernized (AUT, USA, NLD, SWE, GBR...) cluster compared to a non-westernized (CHN) one.
 
-![pcoa_new_erectale.jpeg](https://bitbucket.org/repo/R8dp9d/images/4050025227-pcoa_new_erectale.jpeg)
+[[/img/pcoa_new_erectale.jpeg|ALT TEXT]]
 
 Such clusters can also be visualized through heatmap and hierarchical clustering using the same color code for countries. On such Heatmap, the core genome can also be visualized (yellow columns on the right)
 
-![new_HM_erectale.jpeg](https://bitbucket.org/repo/R8dp9d/images/2451138270-new_HM_erectale.jpeg)
+[[/img/new_HM_erectale.jpeg|ALT TEXT]]
 
 ---
 *keep same example for R.bromii?*
 
-![pcoa_rbromii.jpeg](https://bitbucket.org/repo/R8dp9d/images/2222771735-pcoa_rbromii.jpeg)
+[[/img/pcoa_rbromii.jpeg|ALT TEXT]]
 
-![HM_rbromii.jpeg](https://bitbucket.org/repo/R8dp9d/images/4094937026-HM_rbromii.jpeg)
+[[/img/HM_rbromii.jpeg|ALT TEXT]]
