@@ -4,15 +4,14 @@ PanPhlAn is a strain-level metagenomic profiling tool for identifying the gene c
 
 For a detailled tutorial with a small example dataset, see [Tutorial](1_3_Tutorial.md) 
 
-- [Applications](#applications)
-- [The PanPhlAn steps](#the-panphlan-steps)
-- [Contact & User support](#contact-user-support)
-- [Download the PanPhlAn software](#download-the-panphlan-software)
-- [Examples](#examples)
-- [Reference](#reference)
-- [Version history](#version-history)
+* [Applications](#applications)
+* [The PanPhlAn steps](#the-panphlan-steps)
+* [Contact & User support](#contact-user-support)
+* [Download the PanPhlAn software](#download-the-panphlan-software)
+* [Examples](#examples)[Reference](#reference)
+* [Version history](#version-history)
 
-## Applications 
+## Applications
 
 Based on shotgun metagenomic samples, PanPhlAn enables:
 
