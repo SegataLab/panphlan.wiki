@@ -8,7 +8,6 @@
 - [Input](#input)
 - [Output](#output)
 - [Help ](#help)
-- [PanPhlAn profile options](#panphlan-profile-options)
 - [PanPhlAn profile thresholds](#panphlan-profile-thresholds)
 - [PanPhlAn RNA-seq](#panphlan-rna-seq)
 
@@ -124,12 +123,6 @@ The presence/absence matrix can be used in mathematical/statistical software (R,
   -v, --version         Prints the current PanPhlAn version and exits.
 
 ```
-
----
-
-## PanPhlAn profile options
-
----
 
 ## PanPhlAn profile thresholds
 
