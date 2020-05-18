@@ -1,6 +1,7 @@
 <ul>
   <li><b>PanPhlAn 1.3</b>
     <ul>
+      <li><a href="https://github.com/SegataLab/panphlan/wiki/Home-1_3">Home</a></li>
       <li><a href="https://github.com/SegataLab/panphlan/wiki/Pangenome-generation-(old)">Pangenome generation (old)</a></li>
       <li><a href="https://github.com/SegataLab/panphlan/wiki/PanPhlAn-mapping">Mapping</a></li>
       <li><a href="https://github.com/SegataLab/panphlan/wiki/PanPhlAn-profiling">Profiling</a></li>
