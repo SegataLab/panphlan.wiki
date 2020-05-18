@@ -41,11 +41,11 @@ export BT2_HOME=/your/path/to/bowtie2/bowtie2-2.1.0/
 
 ## The PanPhlAn steps 
 
-1. [Download pangenome](https://github.com/SegataLab/panphlan_3_dev/wiki/PanPhlAn-download-pangenome)
+1. [Download pangenome](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-download-pangenome)
    Download the files needed for mapping
    `panphlan_download_pangenome.py -i Species_name`
   
-2. [PanPhlAn mapping](https://github.com/SegataLab/panphlan_3_dev/wiki/PanPhlAn-mapping)  
+2. [PanPhlAn mapping](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-mapping)  
    Map each metagenomic sample against the species database.
    Example: screen for *E. coli* pangenome genes in sample01 and sample02 (ecoli16 database)  
    ```
@@ -60,12 +60,12 @@ export BT2_HOME=/your/path/to/bowtie2/bowtie2-2.1.0/
                    -o map_results/sample02_erectale.csv                   
     ``` 
  
-3. [PanPhlAn profiling](https://github.com/SegataLab/panphlan_3_dev/wiki/PanPhlAn-profiling)  
+3. [PanPhlAn profiling](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-profiling)  
    Merge and process the mapping results for getting the final gene-family presence/absence profile matrix  
    `./panphlan_profile.py -c ecoli16 -i map_results/ --o_dna result_gene_presence_absence.csv`  
 
 
-4. [PanPlhAn fing gene groups](https://github.com/SegataLab/panphlan_3_dev/wiki/PanPhlAn-find-gene-group)  
+4. [PanPlhAn fing gene groups](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-find-gene-group)  
    Provide visualization for the presence/absence matrix and analyze groups of genes.  
    `./panphlan_find_gene_grp.py -i result_gene_presence_absence.tsv  -o gene_groups.tsv -p pangenome_file.tsv --out_plot heatmap.png`  
 
