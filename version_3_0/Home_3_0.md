@@ -21,6 +21,14 @@ The PanPhlAn software team: [Léonard Dubois](https://www.linkedin.com/in/leonar
 
 ## Download the PanPhlAn software 
 
+PanPhlAn can be easily installed using `pip`
+
+```
+pip install panphlan
+```
+
+Otherwise, for a custom installation, one can retrieve the source code by cloning the GitHub repository
+
 ```
 git clone https://github.com/SegataLab/panphlan.git
 ```
