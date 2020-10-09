@@ -1,7 +1,10 @@
 `panphlan_map.py` requires [bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) and [samtools](http://samtools.sourceforge.net/) in order to map metagenomic samples against the pangenome. The function must be called once for each sample file. Output generated can finaly be analyzed by `panphlan_profile.py`  
 
+After the bowtie2 mapping, the piling up method from Samtools is called. For details look [here](http://www.htslib.org/doc/samtools-mpileup.html). This leads to a file with [pileup format](https://en.wikipedia.org/wiki/Pileup_format) summarizing the aligned reads on each base of the sequence.
 
-Mapping requires data retieved using `panphlan_download_pangenome.py` : bowtie2 indexes, and pangenome tsv file (location of gene on the contig of the reference genomes). 
+Then, for each read that was aligned, PanPhlAn will check for each gene, if the reads got aligned on a position (base) belonging to this gene sequence region, then it increase the coverage value of the gene by 1. So one could see the value in the output file as the number of reads aligned to that gene. 
+
+Mapping requires data retrieved using `panphlan_download_pangenome.py` : bowtie2 indexes, and pangenome tsv file (location of gene on the contig of the reference genomes). 
 
 **Example**:  
 ```
@@ -22,6 +25,14 @@ panphlan_map.py -p Eubacterium_rectale/Eubacterium_rectale_pangenome.tsv \
 
 Results are written in a tab-separated values format. File path and name are given by `-o OUTPUT`
 If no `--output` argument is provided, results will be printed in STDOUT. 
+
+### Duplicated sam header error
+
+Some pangenome of the database might have a problem of duplicated sequences leading to an error raised during the mapping step : 
+`[E::sam_hrecs_update_hashes] Duplicate entry “XXX” in sam header".` 
+ 
+In these cases, better check the duplication comparing `wc -l [species_name]_pangenome_contigs.fna` and `sort species_name_pangenome_contigs.fna | uniq | wc -l` that should give roughly half of the previous number.  
+Then just cut the fna file in half (using for example `head -[half of the lines in the fna file] [species_name]_pangenome_contigs.fna > new_contigs.fna` ) and then regenerate the indexes using [bowtie2-build](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml#the-bowtie2-build-indexer).
 
 
 ## Help -h 
