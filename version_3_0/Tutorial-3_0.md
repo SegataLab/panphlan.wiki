@@ -230,11 +230,3 @@ Such clusters can also be visualized through heatmap and hierarchical clustering
 [[/img/new_HM_erectale.jpeg|ALT TEXT]]
 
 
----
-*Another example with R. bromii*
-
-[[img/pcoa_rbromii.jpeg|ALT TEXT]]
-
-[[img/HM_rbromii.jpeg|ALT TEXT]]
-
-
