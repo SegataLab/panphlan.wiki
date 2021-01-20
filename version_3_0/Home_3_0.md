@@ -22,7 +22,18 @@ If you use PanPhlAn 3, please cite:
 
 ## Download the PanPhlAn software
 
+<<<<<<< HEAD
 PanPhlAn can be manually installed by downloading the GitHub repository
+=======
+PanPhlAn can be easily installed using `pip`
+
+```
+pip install panphlan
+```
+
+Otherwise, for a custom installation, one can retrieve the source code by cloning the GitHub repository
+
+>>>>>>> 5d1e687048f2ec27f54b37851af4eab61b416326
 ```
 git clone https://github.com/SegataLab/panphlan.git
 ```
@@ -48,6 +59,7 @@ PanPhlAn runs under Ubuntu/Linux and requires the following software tools to be
 * [samtools](http://www.htslib.org/download/) (version 1.11 is recommended)
 
 
+<<<<<<< HEAD
 
 ## The PanPhlAn steps
 
@@ -58,6 +70,13 @@ PanPhlAn runs under Ubuntu/Linux and requires the following software tools to be
    ```
 
 2. [PanPhlAn mapping](https://github.com/SegataLab/panphlan_3_dev/wiki/PanPhlAn-mapping)  
+=======
+1. [Download pangenome](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-download-pangenome)
+   Download the files needed for mapping
+   `panphlan_download_pangenome.py -i Species_name`
+  
+2. [PanPhlAn mapping](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-mapping)  
+>>>>>>> 5d1e687048f2ec27f54b37851af4eab61b416326
    Map each metagenomic sample against the species database.
    Example: screen for *E. rectale* pangenome genes in sample01 and sample02
    ```
@@ -70,7 +89,25 @@ PanPhlAn runs under Ubuntu/Linux and requires the following software tools to be
                    --indexes Eubacterium_rectale/Eubacterium_rectale \    
                    -i sample02.fastq \
                    -o map_results/sample02_erectale.csv                   
+<<<<<<< HEAD
     ```
+=======
+    ``` 
+ 
+3. [PanPhlAn profiling](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-profiling)  
+   Merge and process the mapping results for getting the final gene-family presence/absence profile matrix  
+   `./panphlan_profile.py -c ecoli16 -i map_results/ --o_dna result_gene_presence_absence.csv`  
+
+
+4. [PanPlhAn fing gene groups](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-find-gene-group)  
+   Provide visualization for the presence/absence matrix and analyze groups of genes.  
+   `./panphlan_find_gene_grp.py -i result_gene_presence_absence.tsv  -o gene_groups.tsv -p pangenome_file.tsv --out_plot heatmap.png`  
+
+
+## Applications and examples
+
+Based on shotgun metagenomic samples, PanPhlAn enables:
+>>>>>>> 5d1e687048f2ec27f54b37851af4eab61b416326
 
 3. [PanPhlAn profiling](https://github.com/SegataLab/panphlan_3_dev/wiki/PanPhlAn-profiling)  
    Merge and process the mapping results to generate the final gene-family presence/absence profile matrix  

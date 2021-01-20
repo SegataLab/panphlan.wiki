@@ -228,6 +228,7 @@ For example, a PCoA of E.rectale strains highlights the existence of westernized
 Such clusters can also be visualized through heatmap and hierarchical clustering using the same color code for countries. On such Heatmap, the core genome can also be visualized (yellow columns on the right)
 
 [[/img/new_HM_erectale.jpeg|ALT TEXT]]
+<<<<<<< HEAD
 
 ---
 *Another example with R: bromii?*
@@ -235,3 +236,5 @@ Such clusters can also be visualized through heatmap and hierarchical clustering
 [[img/pcoa_rbromii.jpeg|ALT TEXT]]
 
 [[img/HM_rbromii.jpeg|ALT TEXT]]
+=======
+>>>>>>> 5d1e687048f2ec27f54b37851af4eab61b416326
