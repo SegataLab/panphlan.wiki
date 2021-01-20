@@ -6,8 +6,8 @@
         <li><a href="https://github.com/SegataLab/panphlan/wiki/PanPhlAn-mapping-3_0">Mapping</a></li>
         <li><a href="https://github.com/SegataLab/panphlan/wiki/PanPhlAn-profiling-3_0">Profiling</a></li>
         <li><a href="https://github.com/SegataLab/panphlan/wiki/Tutorial-3_0">Tutorial</a></li>
-        <li><a href="https://github.com/SegataLab/panphlan/wiki/PanPhlAn-applications-and-examples.md">Examples of applications</a></li>
-        <li><a href="https://github.com/SegataLab/panphlan/wiki/PanPhlAn-version-history.md">Version history</a></li>
+        <li><a href="https://github.com/SegataLab/panphlan/wiki/PanPhlAn-applications-and-examples">Examples of applications</a></li>
+        <li><a href="https://github.com/SegataLab/panphlan/wiki/PanPhlAn-version-history">Version history</a></li>
       </ul>
     </li>
 
