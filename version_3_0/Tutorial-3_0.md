@@ -9,16 +9,25 @@
 - [Visualizing the matrix](#visualizing-the-matrix)
 
 
+
 ## 1. Download and install PanPhlAn
 
+Let's start by creating a folder for this analysis
+
+```
+mkdir panphlan_tutorial
+cd panphlan_tutorial-tutoril
+```
+
+Then download the PanPhlAn software
 ```
 git clone https://github.com/SegataLab/panphlan.git
 ```
-see also [Download and Installation](https://github.com/SegataLab/panphlan_3_dev/wiki#download-the-panphlan-software) for further details  
+
 
 ## 2. Download the metagenomics samples
 
-In this example, we use 25 samples coming from various datasets (different studies, pathologies, country, westernized and non-westernized...). 
+In this example, we use 25 samples coming from various datasets (different studies, pathologies, country, westernized and non-westernized...).
 Sample can be downloaded using the following command :  
 
 ```
@@ -29,10 +38,12 @@ wget https://www.dropbox.com/s/oi26jg0v7ktlavc/panphlan_tutorial_samples.tar.bz2
 Then, the archive must be extracted in order to get one file per sample
 
 ```
-tar -xvjf panphlan_tutorial_samples.tar.bz2 
+tar -xvjf panphlan_tutorial_samples.tar.bz2
 ```
 
-25 fastq files are now available in a `samples_fastq/` folder. They correspond to various metagenomes samples from datasets spanning across studies and countries. 
+25 fastq files are now available in a `samples_fastq/` folder. They correspond to various metagenomes samples from datasets spanning across studies and countries.
+
+Here are some metadata :
 
 ```
 sampleID	Dataset	Country
@@ -65,12 +76,33 @@ YSZC12003_36795	XieH_2016	GBR
 
 ## 3. Download the reference genomes
 
-The pangenome of *Eubacterium rectale* can be easily retrieved via PanPhlAn pangenome database using the follwoing line : 
+The pangenome of *Eubacterium rectale* can be easily retrieved via PanPhlAn pangenome database using the follwoing line :
 
 ```
-panphlan_download_pangenome.py -i Eubacterium_rectale
+python panphlan/panphlan_download_pangenome.py -i Eubacterium_rectale
 ```
-This will download and extract a folder containing all contigs from the reference geneomes, the bowtie2 indexes as well as the pangenome tsv file countaining information about gene families UniRef90 ID, gene family name and position (genome, contig, start and stop) like the follwoing example.
+
+Let's check the content of the folder downloaded (named `Eubacterium_rectale`)
+```
+ls  -l Eubacterium_rectale/
+```
+```
+Eubacterium_rectale.1.bt2
+Eubacterium_rectale.2.bt2
+Eubacterium_rectale.3.bt2
+Eubacterium_rectale.4.bt2
+Eubacterium_rectale.rev.1.bt2
+Eubacterium_rectale.rev.2.bt2
+Eubacterium_rectale_pangenome.tsv
+Eubacterium_rectale_pangenome_contigs.fna
+panphlan_Eubacterium_rectale_annot.tsv
+```
+
+This will download and extract a folder containing :
+* `Eubacterium_rectale_pangenome_contigs.fna` : all contigs from the reference genomes  
+* `Eubacterium_rectale.X.bt2` : the bowtie2 indexes (6 files)
+* `panphlan_Eubacterium_rectale_annot.tsv` : an annotation mapping tsv file, can be useful for further analysis of gene families of interest
+* `Eubacterium_rectale_pangenome.tsv` : a pangenome tsv file containing information about gene families UniRef90 ID, gene family name and position (genome, contig, start and stop) like the following example.
 
 ```
 head Eubacterium_rectale_pangenome.tsv
@@ -95,10 +127,24 @@ UniRef90_A0A173UV77	baeS_1	GCA_000209955	gnl|X|MDHPEDEI_1	32462	33506
 Here is one example for a sample.
 
 ```
-panphlan/panphlan_map.py -i samples_fastq/CCMD34381688ST-21-0.fastq.bz2 \
+python panphlan/panphlan_map.py -i samples_fastq/CCMD34381688ST-21-0.fastq.bz2 \
                          --indexes Eubacterium_rectale/Eubacterium_rectale \    
                          -p Eubacterium_rectale/Eubacterium_rectale_pangenome.tsv \
-                         -o map_results/CCMD34381688ST-21-0_erectale.tsv 
+                         -o map_results/CCMD34381688ST-21-0_erectale.tsv
+```
+
+One could automatized all samples mapping with a simple loop:
+```
+for f in samples_fastq/*; do
+
+    fname=$(basename $f)
+    python panphlan/panphlan_map.py \
+        -i samples_fastq/${fname} \
+        --indexes Eubacterium_rectale/Eubacterium_rectale \
+        -p Eubacterium_rectale/Eubacterium_rectale_pangenome.tsv \
+         -o map_results/${fname%.*}_erectale.tsv ;
+
+done;
 ```
 
 If the output folder `map_results/` does not exist, it will be created.  
@@ -117,11 +163,11 @@ tar -xvjf panphlan_tutorial_map_results.tar.bz2
 The most important part of the PanPhlAn software is the profiling part (`panphlan_profiling.py`).
 
 ```
-panphlan/panphlan_profiling.py -i map_results/ \
+python panphlan/panphlan_profiling.py -i map_results/ \
                                --o_matrix result_profile_erectale.tsv \  
                                -p Eubacterium_rectale/Eubacterium_rectale_pangenome.tsv \
                                --add_ref
-``` 
+```
 
 
 This line will generate the presence/absence matrix of gene families. `1` means the gene family is present in the sample, `0` it is not.
@@ -147,21 +193,23 @@ Least stringent option is performed by adding `--min_coverage 1 --left_max 1.70 
 
 By default only the mapped samples whose coverage curves display a satisfying plateau are present in the final matrix. In order to add the reference genomes in the matrix as well, the option `--add_strains` must be specified.
 
-Moreover, if a specific file mapping UniRef90 gene families names to other annotation data is provided, it can be added in the matrix. For example :
+Moreover, if a specific file mapping UniRef90 gene families names to other annotation data is provided, it can be added in the matrix.
+Here it is `panphlan_Eubacterium_rectale_annot.tsv` retrieved with the pangenome download
+For example :
 
 ```
-head HUMAnN2_CHOCOPhlAn_201901_functional_annotation_mapping.tsv 
+Eubacterium_rectale/panphlan_Eubacterium_rectale_annot.tsv
 
 NR90	NR50	GO	KO	KEGG	Pfam	EC	eggNOG
-UniRef90_A0A1Y3PFA4	UniRef50_A0A1Y3PFA4				PF13701		
-UniRef90_A0A1Y3PSN1	UniRef50_A9W6U1	GO:0005623,GO:0016209,GO:0016491,GO:0045454			PF00578		
-UniRef90_A0A1Y3PG68	UniRef50_L5MXD7	GO:0009228			PF09084		
-UniRef90_A0A1Y3PRQ8	UniRef50_A0A1Y3PRQ8				PF12172,PF01796		
-UniRef90_A0A1Y3PNS7	UniRef50_Q1QWU2	GO:0016021			PF14667		
-UniRef90_A0A1Y3PAH9	UniRef50_A0A0A2VHC2	GO:0016021			PF04239		
-UniRef90_A0A1Y3PT72	UniRef50_A0A1Y3PT72	GO:0005886,GO:0003755,GO:0006457				5.2.1.8	
-UniRef90_A0A1Y3PHG5	UniRef50_A0A1L8I4N7	GO:0003677,GO:0003700			PF00027,PF13545		
-UniRef90_A0A1Y3PFM9	UniRef50_A0A1Y3PFM9	GO:0016021,GO:0005524,GO:0000155			PF02518,PF00512		
+UniRef90_A0A069A530	UniRef50_C7H750						
+UniRef90_A0A069A530	UniRef50_C7H750				PF09035		
+UniRef90_A0A069A530	UniRef50_C7H750	GO:0015074,GO:0006310			PF09035		
+UniRef90_A0A076YZQ3	UniRef50_A0A2N9Z693						
+UniRef90_A0A076YZQ3	UniRef50_A0A2N9Z693				PF02195		
+UniRef90_A0A076YZQ3	UniRef50_A0A2N9Z693	GO:0003677			PF02195		
+UniRef90_A0A076YZQ3	UniRef50_A0A2N9Z693	GO:0003677	K03497	rus:RBI_I01277	PF02195		
+UniRef90_A0A095XLP0	UniRef50_A7B041						
+UniRef90_A0A095XLP0	UniRef50_A7B041				PF00890,PF02910
 ```
 
 given as argument as in here:  
@@ -171,7 +219,7 @@ will add an annotation column in the presence/absence matrix. Here, without any 
 
 ## Visualizing the matrix
 
-Using the matrix `.tsv` file, visualization can be made through PCoA plots or Heatmaps of gene families presence/absence fingerprint for each sample. 
+Using the matrix `.tsv` file, visualization can be made through PCoA plots or Heatmaps of gene families presence/absence fingerprint for each sample.
 
 For example, a PCoA of E.rectale strains highlights the existence of westernized (AUT, USA, NLD, SWE, GBR...) cluster compared to a non-westernized (CHN) one.
 
@@ -182,7 +230,7 @@ Such clusters can also be visualized through heatmap and hierarchical clustering
 [[/img/new_HM_erectale.jpeg|ALT TEXT]]
 
 ---
-*keep same example for R.bromii?*
+*Another example with R: bromii?*
 
 [[img/pcoa_rbromii.jpeg|ALT TEXT]]
 

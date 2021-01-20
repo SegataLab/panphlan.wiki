@@ -12,15 +12,23 @@ panphlan_download_pangenome.py -i Eubacterium_rectale
 
 ## Output
 
-The `tar.bz2` archive is downloaded if available and uncompressed at the location given by the `--output` argument. If none is provided, the pangenome folder will be created in the local directory 
+The `tar.bz2` archive is downloaded if available and uncompressed at the location given by the `--output` argument. If none is provided, the pangenome folder will be created in the local directory.
 
-## Help -h 
+
+## Help -h
 ```
-usage: panphlan_download_pangenome.py [-h] [-i INPUT_NAME] [-o OUTPUT] [-v]
+usage: panphlan_download_pangenome.py [-h] -i INPUT_NAME -o OUTPUT [-v] [--retry RETRY] [--wait WAIT]
 
 optional arguments:
   -h, --help            show this help message and exit
-  -i INPUT_NAME, --input_name INPUT_NAME
-  -o OUTPUT, --output OUTPUT
   -v, --verbose         Show progress information
+  --retry RETRY         Number of retry in pangenome download. Default is 5
+  --wait WAIT           Number of second spend waiting between download retries. Default 60
+
+required arguments:
+  -i INPUT_NAME, --input_name INPUT_NAME
+                        Name of species to download
+  -o OUTPUT, --output OUTPUT
+                        output location
+
 ```
