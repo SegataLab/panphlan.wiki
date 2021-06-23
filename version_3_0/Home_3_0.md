@@ -52,13 +52,13 @@ PanPhlAn runs under Ubuntu/Linux and requires the following software tools to be
 
 ## The PanPhlAn steps
 
-1. [Download pangenome](https://github.com/SegataLab/panphlan_3_dev/wiki/PanPhlAn-download-pangenome)  
+1. [Download pangenome](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-download-pangenome-3_0)  
    Download the files needed for mapping  
    ```
    panphlan_download_pangenome.py -i Eubacterium_rectale`
    ```
 
-2. [PanPhlAn mapping](https://github.com/SegataLab/panphlan_3_dev/wiki/PanPhlAn-mapping)  
+2. [PanPhlAn mapping](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-mapping-3_0)  
 
    Map each metagenomic sample against the species database.
    Example: screen for *E. rectale* pangenome genes in sample01 and sample02
@@ -75,7 +75,7 @@ PanPhlAn runs under Ubuntu/Linux and requires the following software tools to be
     ```
 
 
-3. [PanPhlAn profiling](https://github.com/SegataLab/panphlan_3_dev/wiki/PanPhlAn-profiling)  
+3. [PanPhlAn profiling](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-profiling)  
    Merge and process the mapping results to generate the final gene-family presence/absence profile matrix  
    ```
    panphlan_profile.py  -i map_results/ \
