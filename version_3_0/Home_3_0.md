@@ -78,7 +78,8 @@ PanPhlAn runs under Ubuntu/Linux and requires the following software tools to be
 3. [PanPhlAn profiling](https://github.com/SegataLab/panphlan/wiki/PanPhlAn-profiling)  
    Merge and process the mapping results to generate the final gene-family presence/absence profile matrix  
    ```
-   panphlan_profile.py  -i map_results/ \
-                        -p Eubacterium_rectale/Eubacterium_rectale_pangenome.tsv \
-                        --o_dna result_gene_presence_absence.tsv
+panphlan_profiling.py -i map_results/ \
+                      --o_matrix result_profile_erectale.tsv \  
+                      -p Eubacterium_rectale/Eubacterium_rectale_pangenome.tsv \
+                      --add_ref
     ```
